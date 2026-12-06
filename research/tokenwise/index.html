@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TokenWise — Research Report · shibanand01/lab</title>
+<meta name="description" content="A failed experiment, measured: a Claude Code brain that delegates to cheaper models and Antigravity used 1.4–3.2x more Claude usage than plain Claude Code.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f3ec;--card:#fffdf8;--ink:#1d1b18;--quiet:#6b655c;--line:#e3ddd1;--accent:#b4532a;--soft:#efe9de}
+@media (prefers-color-scheme: dark){:root{--paper:#16140f;--card:#1e1b15;--ink:#ede7da;--quiet:#a39c8f;--line:#332e25;--accent:#e08a5f;--soft:#26221b}}
+*{box-sizing:border-box}body{margin:0;font:17px/1.7 "Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+.top{position:sticky;top:0;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+.top div{max-width:840px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;font:14px "JetBrains Mono",monospace}
+.top a{text-decoration:none;color:var(--ink)}.top span{color:var(--accent)}
+.wrap{max-width:840px;margin:0 auto;padding:48px 24px 80px}
+h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:2.4rem;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.55rem;margin:56px 0 12px;padding-top:16px;border-top:1px solid var(--line)}h3{font-size:1.08rem;margin:32px 0 8px}
+p,li{max-width:72ch}a{color:var(--accent)}
+blockquote{margin:24px 0;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-left:4px solid #b3362c;border-radius:10px}blockquote p{margin:0}
+img{max-width:100%;height:auto;display:block;margin:24px 0;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:.9rem;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--soft)}td{background:var(--card)}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font:.85em "JetBrains Mono",monospace}pre{background:var(--soft);padding:14px;border-radius:10px;overflow-x:auto}pre code{padding:0}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:28px 0}.toc ol{margin:6px 0;padding-left:20px;columns:2;font-size:.92rem}
+hr{border:0;border-top:1px solid var(--line);margin:48px 0 16px}
+@media (max-width:640px){.toc ol{columns:1}h1{font-size:1.9rem}}
+</style></head><body>
+<div class="top"><div><a href="../../">← shibanand01<span>/</span>lab</a><span>Experiment 001 · Failed</span></div></div>
+<div class="wrap"><h1>TokenWise — Research Report</h1>
+<p><strong>Can a Claude Code "brain" that delegates to cheaper models and Google Antigravity save tokens?</strong></p>
+<p><em>Shiba Nanda Sahoo · December 2026 · Status: hypothesis rejected, project shelved</em></p>
+<blockquote>
+<p><strong>Short answer: no.</strong> On every task size tested, the delegating system used <strong>more</strong> Claude usage than plain Claude Code: <strong>+38% (small), +43% (medium), +216% (big)</strong>.</p>
+</blockquote>
+<p><img alt="TokenWise vs plain Claude Code" src="results-chart.svg" /></p>
+<nav class="toc"><strong>Contents</strong><ol><li><a href="#abstract">Abstract</a></li><li><a href="#background-goals-and-hypothesis">Background, goals and hypothesis</a></li><li><a href="#system-design">System design</a></li><li><a href="#antigravity-integration-and-security-research">Antigravity integration and security research</a></li><li><a href="#method">Method</a></li><li><a href="#results">Results</a></li><li><a href="#analysis-why-delegation-cost-more">Analysis: why delegation cost more</a></li><li><a href="#what-worked-and-can-be-reused">What worked and can be reused</a></li><li><a href="#limitations-of-this-study">Limitations of this study</a></li><li><a href="#conclusions-and-recommendations">Conclusions and recommendations</a></li><li><a href="#lessons-learned">Lessons learned</a></li><li><a href="#appendix">Appendix</a></li></ol></nav><h2 id="abstract">Abstract</h2>
+<p>The hypothesis failed: a Claude Code "brain" that hands work to cheaper models and to Google Antigravity used <strong>more</strong> Claude tokens than plain Claude Code at every task size tested — <strong>+38% (small), +43% (medium) and +216% (big)</strong>.</p>
+<p>TokenWise was built and tested over 4–6 December 2026 as an always-on rule set, eight model-specific workers and a set of PowerShell scripts for Claude Code on Windows. It routed each part of a task to the cheapest capable model and effort level, and used Antigravity (Gemini) as a free extra worker, locked away from the user's files.</p>
+<p>Quality did improve where it was graded: in a blind test TokenWise's blog post scored <strong>8.6/10 against 8.0</strong>, mainly on accuracy (9 vs 6.5). But the extra coordination cost outweighed the savings, because Claude Code already delegates page reading to a small model and every extra worker pays its own start-up cost. The project was shelved and fully removed on 6 December 2026. The main reusable outputs are a proven way to lock Antigravity into a job folder, a token-measurement method, and a clear list of levers that do save Claude usage.</p>
+<h2 id="background-goals-and-hypothesis">Background, goals and hypothesis</h2>
+<p>The goal was a system where Claude acts as a manager: it plans each task, splits it, and gives each part to the AI and model best suited to it, so that work stays top quality while Claude's usage limit lasts longer.</p>
+<p><strong>Context.</strong> The author is a website freelancer (Figma, WordPress/Elementor, moving into e-commerce), not a programmer, who wanted Claude to do most of the work across websites, content, SEO and research tools. Available tools: Claude Code on a Pro plan (Opus 5.5 by default), the Antigravity CLI (<code>agy</code>, Gemini 4 Hydrogen) through a Google AI Pro offer, the Gemini app and free ChatGPT. The computer runs Windows with PowerShell 5.1 and, as it turned out, no Git.</p>
+<p><strong>Priorities:</strong></p>
+<ol>
+<li>Top-quality work first.</li>
+<li>Save Claude tokens second.</li>
+<li>Never give Antigravity risky access without explicit approval.</li>
+</ol>
+<p><strong>Hypothesis.</strong> Routing work to cheaper Claude models (Haiku, Sonnet) at the right effort level, and to Antigravity (which costs no Claude usage), would cut Claude usage by roughly 35–50% on real tasks, with equal or better quality.</p>
+<p><strong>Success criterion</strong> (set before the final tests): at least 25–30% less Claude usage on medium and large tasks, with quality equal to or better than plain Claude Code in a blind comparison.</p>
+<p><strong>Ideas considered and dropped early:</strong> asking another AI to write the prompt first (it costs tokens on both sides, and free ChatGPT has no command-line access); browser automation of ChatGPT (fragile, possibly against its terms); bulk automated DMs on social media (against Meta's rules, risks account bans).</p>
+<h2 id="system-design">System design</h2>
+<p>TokenWise added four parts to Claude Code: a rules file loaded into every session, eight workers each fixed to one model and effort, PowerShell scripts that ran and locked Antigravity, and a quota check at session start.</p>
+<p><img alt="TokenWise routing diagram" src="system-diagram.svg" /></p>
+<p>In v3.5 the brain handled Small and Medium tasks itself and fanned out only on Big ones, after earlier versions delegated too eagerly.</p>
+<table>
+<thead>
+<tr>
+<th>Worker</th>
+<th>Model · effort</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mechanic</td>
+<td>Haiku · low</td>
+<td>Bulk, repetitive, simple edits</td>
+</tr>
+<tr>
+<td>editor</td>
+<td>Sonnet · low</td>
+<td>Light rewrites and formatting</td>
+</tr>
+<tr>
+<td>researcher</td>
+<td>Sonnet · medium</td>
+<td>Finding and checking sources</td>
+</tr>
+<tr>
+<td>builder</td>
+<td>Sonnet · medium</td>
+<td>Writing drafts, pages, code</td>
+</tr>
+<tr>
+<td>specialist</td>
+<td>Sonnet · high</td>
+<td>Harder single-topic work</td>
+</tr>
+<tr>
+<td>expert</td>
+<td>Opus · high</td>
+<td>Problems the others failed on</td>
+</tr>
+<tr>
+<td>reviewer</td>
+<td>Opus · medium</td>
+<td>Final quality check</td>
+</tr>
+<tr>
+<td>antigravity</td>
+<td>Haiku · low</td>
+<td>Ran the Antigravity scripts and passed results back</td>
+</tr>
+</tbody>
+</table>
+<p>The full version history (v1 to v3.5) is in the Appendix.</p>
+<h2 id="antigravity-integration-and-security-research">Antigravity integration and security research</h2>
+<p>Antigravity can be locked into a single job folder in unattended (scripted) mode, but only with explicit per-job deny rules; its sandbox flag, its "outside the workspace" setting and allow rules do not do it.</p>
+<p>Why it mattered: in scripted mode nobody is there to approve actions, and an AI that reads web pages (untrusted content), can reach private files, and can send data out is open to prompt injection. The lock removes access to private files.</p>
+<p><strong>Capabilities found (agy 1.5.22–1.5.25):</strong></p>
+<ul>
+<li><code>agy usage --json</code> reports the two quota windows (5-hour and weekly) as a remaining fraction plus reset time, using no quota.</li>
+<li><code>--output-format json</code> reports tokens per job; every call carries about <strong>11,000 tokens of fixed overhead</strong>, even for a one-word answer.</li>
+<li><code>--effort low|medium|high|xhigh|max</code> works; <code>--settings</code> applies settings for one session without saving them.</li>
+<li>It reads PDFs placed in its folder. It can web-search, but in scripted mode it can only open a page through a terminal command.</li>
+</ul>
+<p><strong>Permission experiments</strong> (each run on a test folder with decoy files):</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Rule set tested</th>
+<th>What was blocked</th>
+<th>What still got through</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>--sandbox</code>, <code>allowNonWorkspaceAccess:false</code>, empty trusted list, specific deny rules</td>
+<td>Only paths named in deny rules</td>
+<td>Everything else: reads and writes anywhere</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Broad deny (whole user folder, <code>*</code>, <code>C:/</code>) + allow for the job folder</td>
+<td>Everything, including the job folder (<strong>deny always beats allow</strong>)</td>
+<td>Terminal commands wrote outside under every rule set</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Job folder at <code>C:\agy-jobs\&lt;job&gt;</code>, deny every <em>sibling</em> along its path + deny all commands and MCP</td>
+<td>Windows files, user folder, other jobs, terminal read/write</td>
+<td>New files directly in <code>C:\agy-jobs</code> (caught afterwards by a snapshot and moved to quarantine)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Rule set 3 + allow <code>read_url(*)</code></td>
+<td>Same as 3</td>
+<td>Web search worked; opening a page did not (needed the terminal)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Rule set 3 with downloaded pages and a PDF</td>
+<td>—</td>
+<td>PDF read correctly; "FETCH NEEDED: &lt;urls&gt;" format followed every time; a second round answered from the page (~13.5k Google tokens, ~9k cached)</td>
+</tr>
+</tbody>
+</table>
+<p>Two more findings shaped the scripts. "Ask" rules are automatically refused in scripted mode and reported in a <code>denied_actions</code> field. Blocked actions come back as a <em>successful</em> run with "Permission denied … deny rule" in the answer, so detection has to read the answer text, not the exit code.</p>
+<p><strong>Resulting design:</strong> each job ran in a fresh folder with generated sibling-deny rules, received only copied-in files, had web pages downloaded for it by a script that refuses local and private network addresses, and reported any block back as a permission request that only the user could approve. A 13-check self-test passed on every install from v3.2 to v3.5.</p>
+<h2 id="method">Method</h2>
+<p>Each task was run twice with identical wording — once with TokenWise active, once as plain Claude Code with TokenWise paused — and Claude usage was read afterwards from Claude Code's own session records.</p>
+<p><strong>Test tasks</strong> (final round, v3.5):</p>
+<table>
+<thead>
+<tr>
+<th>Size</th>
+<th>Task</th>
+<th>Expected TokenWise route</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small</td>
+<td>Explain in about 150 words what a CDN is and whether a small business site needs one</td>
+<td>Brain does it alone</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>1,000-word post "WordPress vs Webflow in 2026", comparison table, 4+ sourced facts</td>
+<td>Brain does it alone, checking facts on real pages</td>
+</tr>
+<tr>
+<td>Big</td>
+<td>2,500–3,000-word report "Shopify vs WooCommerce vs Wix for a small Indian clothing brand", 10+ sources, INR pricing, payments and shipping tables, recommendation</td>
+<td>Full workflow: parallel researchers, writer, Antigravity review</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Measurement.</strong> A script (<code>measure-usage.ps1</code>) read every model call in the session record files for one project folder, removed duplicates by message id, and split the main session ("brain") from workers (subagents) by model. Each run was done in its own folder so the records could be told apart.</p>
+<p><strong>Cost units.</strong> Raw token counts were turned into one comparable figure with relative weights similar to Anthropic's past API price ratios. These are estimates for comparing runs, not the plan's actual quota accounting.</p>
+<pre><code>units = w_model × (input + 1.25 × cache_write + 0.1 × cache_read + 5 × output) / 1000
+w_Opus = 5, w_Sonnet = 3, w_Haiku = 1
+</code></pre>
+<p>Antigravity's tokens were recorded separately; they count against Google's quota, not Claude's.</p>
+<p><strong>Quality.</strong> Results were copied into a separate folder as A.md and B.md and graded blind by a fresh Claude session (out of 10 for accuracy with every link checked, usefulness, structure, and following the brief). Blind grading was completed for the v3.4 medium test; for the v3.5 round it was skipped once the token results were clear.</p>
+<p><strong>Fairness controls:</strong> same model (Opus 5.5) and the same task text in both runs; the pause switch only affected new sessions, so every run started fresh; the presence or absence of the TokenWise start-up line was checked before each run.</p>
+<h2 id="results">Results</h2>
+<p>TokenWise used more Claude usage than plain Claude Code in all four paired tests, and the gap grew with task size, to 3.2× on the big report (chart at the top of this page).</p>
+<p><strong>Where the usage went, and how long it took:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>TokenWise breakdown (units)</th>
+<th>Plain breakdown (units)</th>
+<th>Time: TokenWise / plain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Small (v3.5)</td>
+<td>Opus brain only, 3 calls — 219.5 total</td>
+<td>Opus, 2 calls — 159.4 total</td>
+<td>12s / not recorded</td>
+</tr>
+<tr>
+<td>Medium (v3.4)</td>
+<td>Brain 342 + researcher 218</td>
+<td>Opus 383</td>
+<td>1m52s / 1m06s</td>
+</tr>
+<tr>
+<td>Medium (v3.5)</td>
+<td>Opus brain 621.7 (10 calls) + Haiku page reading 100.3</td>
+<td>Opus 491.1 + Haiku 13.2</td>
+<td>2m11s / 1m29s</td>
+</tr>
+<tr>
+<td>Big (v3.5)</td>
+<td>Opus brain 1,539.7 (18 calls, 21k output tokens) + Sonnet workers 2,119.4 (44 calls) + Haiku 34.6</td>
+<td>Opus 1,027.1 + Haiku 141.4</td>
+<td>13m12s / 3m03s</td>
+</tr>
+</tbody>
+</table>
+<p>The big TokenWise run also used 65,000 Antigravity (Google) tokens for one review round of 100 seconds, which cost no Claude usage. It produced a 2,648-word report with 45 sources; plain Claude used 24 sources.</p>
+<p><strong>Quality, blind-graded (v3.4 medium test, out of 10):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>TokenWise</th>
+<th>Plain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy (every link checked)</td>
+<td>9</td>
+<td>6.5</td>
+</tr>
+<tr>
+<td>Usefulness</td>
+<td>7.5</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Structure</td>
+<td>8.5</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Following the brief</td>
+<td>9.5</td>
+<td>7.5</td>
+</tr>
+<tr>
+<td>Overall</td>
+<td>8.6</td>
+<td>8.0</td>
+</tr>
+</tbody>
+</table>
+<p>TokenWise checked facts on real pages while plain Claude relied on search snippets, which explains the accuracy gap. Plain Claude's post read as more practical. The v3.5 runs were not graded.</p>
+<p><strong>First real task (v3.3, before the A/B tests):</strong> an Antigravity review loop took 4 rounds, 322,000 Google tokens and 7.7 minutes. The researcher cited an archived CISA page, and the reviewer suggested a wrong domain that the brain caught.</p>
+<h2 id="analysis-why-delegation-cost-more">Analysis: why delegation cost more</h2>
+<p>The cheap models were never the problem; the cost sat in coordination. Six causes explain the gap, roughly in order of size.</p>
+<ol>
+<li><strong>Claude Code already delegates reading.</strong> Its built-in web-page tool summarises pages with Haiku before Opus sees them. The biggest saving TokenWise was designed to find was already in place, so plain Claude was a much cheaper baseline than assumed.</li>
+<li><strong>Every worker pays a start-up cost.</strong> Each subagent loads its own system prompt, tool list and instructions — about 25,000–30,000 tokens before doing any work. The big test made 44 Sonnet calls across several workers; their total (2,119 units) alone was almost double plain Claude's whole run (1,169 units).</li>
+<li><strong>The manager is the most expensive model.</strong> The brain ran on Opus and spent tokens planning, writing briefs, reading workers' results and checking them. In the big test the brain alone (1,540 units) cost more than the entire plain run.</li>
+<li><strong>Workers over-deliver.</strong> Asked for 10+ sources, the researchers collected about 56; the final report used 45. More material meant more tokens to read, pass along and trim.</li>
+<li><strong>Hand-offs fail.</strong> In the big test the writer was blocked from saving its file, so the Opus brain rewrote and extended the report itself (about 21,000 output tokens, the most expensive kind). In the first real task the dispatcher lacked a shell tool, so the brain ran the scripts.</li>
+<li><strong>The rules file is a fixed tax.</strong> About 2,640 tokens loaded into every session, plus extra calls to read config and status. On a small task that is pure overhead: +38% for a 150-word answer.</li>
+</ol>
+<p><strong>What did not cause it:</strong> Antigravity. Its review in the big test used 65,000 Google tokens and no Claude tokens, and removing it would not have closed the gap.</p>
+<p><strong>The quality trade-off.</strong> TokenWise's gains came from checking facts on real pages instead of search snippets: accuracy 9 vs 6.5 in the graded test. The same habit can be added to plain Claude with one instruction, without the delegation machinery, so it does not justify the extra cost.</p>
+<p><strong>Time.</strong> TokenWise was slower at every size: 1m52s vs 1m06s (v3.4 medium), 2m11s vs 1m29s (v3.5 medium), 13m12s vs 3m03s (big).</p>
+<h2 id="what-worked-and-can-be-reused">What worked and can be reused</h2>
+<p>The project failed on its main goal but produced five things worth keeping.</p>
+<table>
+<thead>
+<tr>
+<th>Finding or tool</th>
+<th>Evidence</th>
+<th>Reuse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Antigravity job-folder lock (sibling-deny + command deny + quarantine)</td>
+<td>Experiments 3–5; self-test passed on every install v3.2–v3.5</td>
+<td>Any time Antigravity runs unattended</td>
+</tr>
+<tr>
+<td>Fetch-on-request loop (Antigravity asks, a script downloads, Antigravity reads)</td>
+<td>Followed the format every time; 1–2 rounds per job</td>
+<td>Large reading or review jobs handed to Antigravity by hand</td>
+</tr>
+<tr>
+<td>Antigravity quota check (<code>agy usage --json</code>)</td>
+<td>Exact 5-hour and weekly remaining and reset time, no quota used</td>
+<td>Checking Gemini headroom before a big job</td>
+</tr>
+<tr>
+<td>Token measurement from session records (<code>measure-usage.ps1</code>)</td>
+<td>Gave brain/worker/model splits for every test</td>
+<td>Checking any future "this saves tokens" claim before trusting it</td>
+</tr>
+<tr>
+<td>Blind A/B method (same task, separate folders, judge sees only A and B)</td>
+<td>Caught that TokenWise was more accurate but less useful</td>
+<td>Comparing prompts, plugins or models fairly</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Quality habits that helped and cost little:</strong> checking every fact and price on the real page rather than a search snippet; a short brief per task; stopping at the asked length. These are prompt habits, not architecture, and plain Claude can follow them.</p>
+<p><strong>Antigravity as a free reviewer</strong> was the one delegation that used no Claude tokens. In the big test it reviewed a 2,648-word report in one round (100 seconds, 65k Google tokens). Its value is best captured by using it by hand for large reading jobs, not through an automated brain.</p>
+<h2 id="limitations-of-this-study">Limitations of this study</h2>
+<p>The direction of the result is reliable; the exact percentages are not.</p>
+<ul>
+<li><strong>One run per task.</strong> Each size was tested once per arm, so normal run-to-run variation (often 10–20%) is not measured. The big-task gap (3.2×) is far larger than that; the small and medium gaps (+38%, +43%) are less certain.</li>
+<li><strong>Cost units are estimates.</strong> The weights (Opus 5 : Sonnet 3 : Haiku 1, output 5×, cache read 0.1×) follow past API price ratios. Anthropic does not publish how plan usage limits weigh each token type.</li>
+<li><strong>Quality only partly graded.</strong> Blind grading was done for the v3.4 medium test only (one judge, one run). The v3.5 medium and big results were not graded.</li>
+<li><strong>Measurement bug corrected.</strong> The first v3.4 medium figure (943 units) wrongly included plain Claude's run, because a folder-name filter for "with" also matched "without". Exact folder matching fixed it; the corrected figure is about 560 units.</li>
+<li><strong>Task mix.</strong> All three tests were writing and research tasks. Coding, design and bulk file work were not tested, though the cost causes (worker start-up, Opus coordination) would apply to them too.</li>
+<li><strong>One setup.</strong> Windows, PowerShell 5.1, Claude Code on a Pro plan with Opus 5.5 as default, agy 1.5.25. A different default model (for example Sonnet) would change the baseline for both arms.</li>
+<li><strong>Built and judged by the same assistant.</strong> Claude designed TokenWise and also produced the earlier 35–50% saving estimate. The token figures come from Claude Code's own records, not from Claude's judgement, which limits that bias.</li>
+</ul>
+<h2 id="conclusions-and-recommendations">Conclusions and recommendations</h2>
+<p>The hypothesis is rejected: an automatic Claude manager that delegates to cheaper models and Antigravity does not save Claude usage on this setup, and costs 1.4–3.2× more. The project was shelved and removed on 6 December 2026.</p>
+<p><strong>Levers that do save Claude usage</strong> (no system needed):</p>
+<table>
+<thead>
+<tr>
+<th>Lever</th>
+<th>How</th>
+<th>Why it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sonnet as the everyday model</td>
+<td><code>/model sonnet</code>; switch to Opus only for hard problems</td>
+<td>Cheaper per token than Opus, and strong for most writing and site work</td>
+</tr>
+<tr>
+<td>Medium effort by default</td>
+<td><code>/effort medium</code></td>
+<td>Less thinking spent on routine tasks</td>
+</tr>
+<tr>
+<td>Clear or compact long chats</td>
+<td><code>/clear</code> between unrelated tasks, <code>/compact</code> in long ones</td>
+<td>Every message re-reads the whole chat</td>
+</tr>
+<tr>
+<td>Ask for short answers</td>
+<td>"Answer in under 150 words", "just the code"</td>
+<td>Output tokens cost about 5× input tokens</td>
+</tr>
+<tr>
+<td>Antigravity by hand for huge reading jobs</td>
+<td>Give it the PDFs, long pages or bulk review directly</td>
+<td>Uses Google's quota, not Claude's</td>
+</tr>
+<tr>
+<td>"Check facts on the real page" in the prompt</td>
+<td>One line in the task</td>
+<td>Kept TokenWise's accuracy gain without the delegation cost</td>
+</tr>
+</tbody>
+</table>
+<p><strong>When delegation can still be worth it:</strong> very large jobs that split into independent parts, where speed from parallel workers matters more than tokens, or where a worker's context would otherwise flood the main chat.</p>
+<p><strong>Before restarting this idea</strong>, one of three things would need to change: Claude Code stops summarising pages with Haiku by default, subagent start-up drops well below 25k tokens, or plan usage limits start weighing models very differently. Any new attempt should use the A/B method and measurement script from this project from day one.</p>
+<h2 id="lessons-learned">Lessons learned</h2>
+<p>The most expensive mistake was building for three days before measuring once.</p>
+<ol>
+<li><strong>Measure the baseline first.</strong> A one-hour A/B test of plain Claude versus one delegated task on day one would have shown the problem before v2.</li>
+<li><strong>Estimates are not evidence.</strong> The 35–50% saving figure was reasoned, not measured, and it was wrong in direction, not just size. Treat any "this saves X%" claim (including a plugin's benchmark) as untested until run on your own tasks.</li>
+<li><strong>Know what the tool already does.</strong> The Haiku page summariser inside Claude Code removed most of the expected saving.</li>
+<li><strong>Coordination has a price.</strong> Every hand-off costs a brief, a start-up and a read-back. Splitting work only pays when each part is large and independent.</li>
+<li><strong>Test on the real machine early.</strong> Assuming Bash on a PowerShell-only Windows computer broke v1 and v2.</li>
+<li><strong>Security settings must be tested, not trusted.</strong> Antigravity's sandbox and workspace settings looked protective but did nothing for file reads. Only experiments with decoy files showed what actually blocked access.</li>
+<li><strong>A tool "succeeding" is not the same as the job succeeding.</strong> Blocked Antigravity runs returned success; detection had to read the answer text.</li>
+<li><strong>Workers need limits, not just tasks.</strong> Without caps on sources, length and rounds, workers did more than asked, and that extra work cost tokens.</li>
+<li><strong>Stop rules help.</strong> Agreeing the success criterion before the final tests made the shelve decision quick and clear.</li>
+<li><strong>Failed projects still pay.</strong> The lock design, measurement method and token-saving levers are reusable.</li>
+</ol>
+<h2 id="appendix">Appendix</h2>
+<h3>A. Version log (newest first)</h3>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Main change</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uninstall</td>
+<td>Removed rules, workers, scripts, hook and job folder; archived everything</td>
+<td>Claude Code back to default</td>
+</tr>
+<tr>
+<td>TokenWise v3.5</td>
+<td>Size rule (Small/Medium/Big), bulk work to Haiku, Claude-only mode, fact checks on real pages</td>
+<td>+38% / +43% / +216% Claude usage vs plain</td>
+</tr>
+<tr>
+<td>TokenWise v3.4</td>
+<td>Pause/resume switch, A/B test script, measurement split by brain and worker</td>
+<td>Medium test: ~560 vs 383 units; quality 8.6 vs 8.0</td>
+</tr>
+<tr>
+<td>TokenWise v3.3</td>
+<td>Renamed from Brain; first real task run</td>
+<td>Review took 4 rounds, 322k Google tokens, 7.7 min</td>
+</tr>
+<tr>
+<td>Brain v3.2</td>
+<td>Fetch-on-request loop, page downloader with private-address filter, watch window off by default</td>
+<td>Self-test passed</td>
+</tr>
+<tr>
+<td>Brain v3.1</td>
+<td>Sibling-deny lock, quarantine, permission requests sent to the user, settings merged not replaced</td>
+<td>Self-test passed</td>
+</tr>
+<tr>
+<td>Brain v3</td>
+<td>PowerShell helper scripts, quota check at session start</td>
+<td>Found sandbox did not block file reads</td>
+</tr>
+<tr>
+<td>Brain v2</td>
+<td>Effort levels per worker, escalation rules, checking rules</td>
+<td>Bash commands failed on Windows</td>
+</tr>
+<tr>
+<td>Brain v1</td>
+<td>Rules file + workers by model; Antigravity as a worker</td>
+<td>Bash commands failed on Windows</td>
+</tr>
+</tbody>
+</table>
+<h3>B. Errors found and fixed</h3>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Worker commands failed (v1–v2)</td>
+<td>No Git, so no Bash; only PowerShell</td>
+<td>PowerShell scripts</td>
+</tr>
+<tr>
+<td>Antigravity read files outside its folder</td>
+<td>Sandbox flag covers the terminal only</td>
+<td>Explicit sibling-deny rules</td>
+</tr>
+<tr>
+<td>Blocked runs reported as success</td>
+<td>Antigravity exits normally on a deny</td>
+<td>Read answer text and <code>denied_actions</code></td>
+</tr>
+<tr>
+<td>Empty extra terminal pane</td>
+<td>Windows Terminal split-pane behaviour</td>
+<td>New tab, then watch window off</td>
+</tr>
+<tr>
+<td>Variables clashing</td>
+<td>PowerShell ignores case (<code>$MaxRounds</code> = <code>$maxRounds</code>)</td>
+<td>Renamed variables</td>
+</tr>
+<tr>
+<td>Wrong medium figure (943)</td>
+<td>Filter "with" matched "without"</td>
+<td>Exact folder match</td>
+</tr>
+<tr>
+<td>Writer could not save its file</td>
+<td>Subagent blocked from writing reports</td>
+<td>Brain rewrote it on Opus (costly)</td>
+</tr>
+<tr>
+<td>Reviewer suggested a wrong domain</td>
+<td>Model error</td>
+<td>Caught by the brain's check</td>
+</tr>
+</tbody>
+</table>
+<h3>C. Out of scope</h3>
+<p>The author's wider plans (stock-research tool, social media automation, design help, AI content, algo trading, morning brief) were the reason for the project but were not built or tested here.</p>
+<hr />
+<p><em>Report written with Claude. Token figures come from Claude Code's session records; cost units are estimates for comparison only.</em></p></div></body></html>
