@@ -3,97 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shiba Nanda Sahoo · Claude skills, experiments and findings</title>
-<meta name="description" content="Open-source Claude skills, plus the experiments behind them — including the ones that failed, with the numbers.">
-<meta name="theme-color" content="#f6f3ec">
+<title>Shiba Nanda Sahoo</title>
+<meta name="description" content="Website freelancer building open-source Claude skills, and publishing the experiments behind them, including the ones that failed.">
+<meta name="theme-color" content="#0c0c0d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f6f3ec; --card:#fffdf8; --ink:#1d1b18; --quiet:#6b655c; --line:#e3ddd1;
-  --accent:#b4532a; --accent-soft:#f4e3d8;
-  --ok:#2f7d4f; --ok-soft:#e0f0e6; --wip:#a46b00; --wip-soft:#f8ecd2;
-  --fail:#b3362c; --fail-soft:#f7e0dd; --soon:#5d6470; --soon-soft:#e9eaee;
-  --serif:"Fraunces",Georgia,serif; --sans:"Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root{--paper:#16140f;--card:#1e1b15;--ink:#ede7da;--quiet:#a39c8f;--line:#332e25;--accent:#e08a5f;--accent-soft:#3a2418;
-  --ok:#6cc58f;--ok-soft:#173022;--wip:#e3b04f;--wip-soft:#33280f;--fail:#ef7d72;--fail-soft:#3a1916;--soon:#a8afbb;--soon-soft:#262a31}
+  --bg:#0c0c0d; --raise:#141416; --ink:#ecebe7; --quiet:#8d8b86; --dim:#5d5c58; --line:#232325;
+  --accent:#f0a35e; --fail:#ef7b6f; --ok:#7fcf9a; --wip:#e9c46a;
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--card);padding:8px 12px;border-radius:6px}
-.wrap{max-width:960px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
-.brand{font-family:var(--mono);font-size:14px;text-decoration:none;font-weight:500}
-.brand span{color:var(--accent)}
-nav{display:flex;gap:22px;font-size:14px;overflow-x:auto}
-nav a{text-decoration:none;color:var(--quiet);white-space:nowrap}nav a:hover{color:var(--ink)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:#000}
+a{color:inherit;text-decoration-color:var(--dim);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--accent)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--raise);padding:8px 12px}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
 
-.hero{padding:88px 0 56px}
-.eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,5.6vw,4rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 24px;max-width:16ch}
-h1 em{font-style:italic;color:var(--accent)}
-.lede{font-size:1.15rem;color:var(--quiet);max-width:60ch;margin:0 0 28px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-size:14.5px;font-weight:500;text-decoration:none;border:1px solid var(--ink)}
-.btn.primary{background:var(--ink);color:var(--paper)}
-.btn:hover{transform:translateY(-1px)}
+header{position:sticky;top:0;z-index:5;background:rgba(12,12,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:20px}
+.home{font-weight:600;text-decoration:none;font-size:15px}
+.home i{font-style:normal;color:var(--accent)}
+nav{display:flex;gap:20px;font-size:13.5px}
+nav a{text-decoration:none;color:var(--quiet)}nav a:hover{color:var(--ink)}
 
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:8px 0 0}
-.stat{background:var(--card);padding:20px 22px}
-.stat b{display:block;font-family:var(--serif);font-weight:600;font-size:1.9rem;line-height:1.1}
-.stat span{font-size:13.5px;color:var(--quiet)}
+.hero{padding:96px 0 64px}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--quiet);margin:0 0 22px;display:flex;align-items:center;gap:10px}
+.label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(240,163,94,.15)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6.4vw,4.4rem);line-height:1.04;letter-spacing:-.015em;margin:0 0 26px}
+h1 em{color:var(--accent)}
+.role{font-family:var(--mono);font-size:13.5px;color:var(--quiet);margin:0}
+.role b{color:var(--dim);font-weight:400;padding:0 6px}
 
-section{padding:72px 0 8px}
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px;border-top:1px solid var(--line);padding-top:22px}
-h2{font-family:var(--serif);font-weight:600;font-size:1.8rem;letter-spacing:-.01em;margin:0}
-.num{font-family:var(--mono);font-size:12.5px;color:var(--quiet)}
-.intro{color:var(--quiet);max-width:64ch;margin:-6px 0 26px}
+section{padding:56px 0 8px;border-top:1px solid var(--line)}
+.sh{display:flex;align-items:baseline;gap:14px;margin:0 0 26px}
+.sh span{font-family:var(--mono);font-size:12px;color:var(--accent)}
+h2{font-family:var(--serif);font-weight:400;font-size:2rem;margin:0;letter-spacing:-.01em}
+p{margin:0 0 16px;color:#c9c7c1}
+.strong{color:var(--ink);font-weight:500}
 
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:border-color .15s,transform .15s}
-a.card:hover{border-color:var(--ink);transform:translateY(-2px)}
-.card h3{font-family:var(--serif);font-weight:600;font-size:1.25rem;margin:0;line-height:1.25}
-.card p{margin:0;color:var(--quiet);font-size:15px}
-.meta{font-family:var(--mono);font-size:12px;color:var(--quiet)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.chip{font-family:var(--mono);font-size:11.5px;font-weight:500;padding:3px 9px;border-radius:999px;white-space:nowrap}
-.chip.ok{color:var(--ok);background:var(--ok-soft)}.chip.wip{color:var(--wip);background:var(--wip-soft)}
-.chip.fail{color:var(--fail);background:var(--fail-soft)}.chip.soon{color:var(--soon);background:var(--soon-soft)}
-.card.feature{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:center;padding:28px}
-.card.feature img{width:100%;border-radius:10px;border:1px solid var(--line);background:#fff}
-.verdict{font-family:var(--serif);font-size:2.4rem;font-weight:600;color:var(--fail);line-height:1}
-.more{font-size:14.5px;font-weight:500;color:var(--accent)}
-.empty{border-style:dashed;background:transparent}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.tags span{font-family:var(--mono);font-size:12.5px;color:var(--ink);border:1px solid var(--line);background:var(--raise);padding:4px 10px;border-radius:6px}
 
-.legend{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
-.how{padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
-.how li{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.how li::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);font-size:12px;color:var(--accent);display:block;margin-bottom:6px}
-.how b{display:block;margin-bottom:4px}.how span{font-size:14.5px;color:var(--quiet)}
+.entries{list-style:none;margin:0;padding:0}
+.entry{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:92px 1fr;gap:18px}
+.entry:first-child{padding-top:4px}.entry:last-child{border-bottom:0}
+.when{font-family:var(--mono);font-size:12px;color:var(--dim);padding-top:5px}
+.entry h3{font-size:17px;font-weight:600;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.entry h3 a{text-decoration:none}.entry h3 a:hover{color:var(--accent)}
+.stack{font-family:var(--mono);font-size:12.5px;color:var(--quiet);margin:0 0 8px}
+.entry p{margin:0 0 10px;font-size:15.5px}
+.links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.links a{color:var(--accent);text-decoration:none}.links a:hover{text-decoration:underline}
+.status{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.04em;padding:2px 8px;border-radius:4px;border:1px solid currentColor}
+.status.fail{color:var(--fail)}.status.soon{color:var(--quiet)}.status.ok{color:var(--ok)}.status.wip{color:var(--wip)}
+.figure{margin:14px 0 12px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.figure img{display:block;width:100%;height:auto}
+.numbers{display:flex;gap:28px;margin:8px 0 12px}
+.numbers div b{display:block;font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1;color:var(--fail)}
+.numbers div span{font-family:var(--mono);font-size:11.5px;color:var(--quiet)}
+.more{display:inline-block;margin-top:18px;font-size:14px;color:var(--quiet)}
 
-.repos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.repo{font-family:var(--mono);font-size:13.5px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none}
-.repo:hover{border-color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;padding:10px 0 10px 44px;position:relative;color:#c9c7c1;border-bottom:1px dashed var(--line)}
+.steps li::before{content:"0" counter(s);position:absolute;left:0;top:11px;font-family:var(--mono);font-size:12px;color:var(--accent)}
+.steps b{color:var(--ink);font-weight:500}
 
-.now{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:70ch}
-.now li{padding-left:26px;position:relative}.now li::before{content:"→";position:absolute;left:0;color:var(--accent);font-family:var(--mono)}
-.updated{font-family:var(--mono);font-size:12px;color:var(--quiet);margin-top:16px}
+.now{list-style:none;margin:0;padding:0}
+.now li{padding:6px 0 6px 24px;position:relative;color:#c9c7c1}
+.now li::before{content:"›";position:absolute;left:4px;color:var(--accent);font-weight:600}
+.updated{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:14px}
 
-.contact{background:var(--ink);color:var(--paper);border-radius:18px;padding:40px;margin:72px 0 0;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.contact h2{color:var(--paper)}.contact p{margin:6px 0 0;opacity:.75}
-.contact .btn{border-color:var(--paper);color:var(--paper)}
-footer{padding:36px 0 48px;color:var(--quiet);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.contact p{max-width:56ch}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:28px 0 44px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+.icons{display:flex;gap:16px}
+.icons a{color:var(--quiet);display:inline-flex}.icons a:hover{color:var(--ink)}
+.icons svg{width:18px;height:18px}
 
-@media (max-width:760px){
-  nav{display:none}.hero{padding:56px 0 36px}
-  .grid,.card.feature,.how,.repos{grid-template-columns:1fr}.stats{grid-template-columns:1fr}
-  .contact{padding:28px}
+@media (max-width:640px){
+  nav{display:none}.hero{padding:64px 0 44px}
+  .entry{grid-template-columns:1fr;gap:4px}.when{padding-top:0}
 }
 </style>
 </head>
@@ -102,12 +95,12 @@ footer{padding:36px 0 48px;color:var(--quiet);font-size:13px;display:flex;justif
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#">shibanand01<span>/</span>lab</a>
+    <a class="home" href="#">Shiba Nanda Sahoo<i>.</i></a>
     <nav aria-label="Sections">
+      <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#experiments">Experiments</a>
-      <a href="#how">How I test</a>
-      <a href="#projects">Projects</a>
+      <a href="#method">Method</a>
       <a href="#now">Now</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -117,105 +110,97 @@ footer{padding:36px 0 48px;color:var(--quiet);font-size:13px;display:flex;justif
 <main id="content" class="wrap">
 
   <div class="hero">
-    <p class="eyebrow">Shiba Nanda Sahoo · Open lab notebook</p>
-    <h1>Claude skills that are <em>tested</em>, and the experiments that didn't make it.</h1>
-    <p class="lede">I build websites for a living (Figma, WordPress, Elementor, e-commerce) and use Claude for most of the work. Here I share the skills I build for it, open source, and every experiment behind them, including the failures, with the numbers.</p>
-    <div class="cta">
-      <a class="btn primary" href="research/tokenwise/">Read the latest finding →</a>
-      <a class="btn" href="https://github.com/shibanand01">GitHub profile</a>
-    </div>
+    <p class="label">Shiba Nanda Sahoo</p>
+    <h1>I build with AI, measure it, and publish what I find, <em>especially when it fails.</em></h1>
+    <p class="role">Website freelancer<b>·</b>Claude skills<b>·</b>Open experiments<b>·</b>WordPress &amp; Figma</p>
   </div>
 
-  <div class="stats" aria-label="Lab at a glance">
-    <div class="stat"><b>0</b><span>skills published (first ones coming soon)</span></div>
-    <div class="stat"><b>1</b><span>experiment written up</span></div>
-    <div class="stat"><b>1</b><span>honest failure, fully measured</span></div>
-  </div>
+  <section id="about">
+    <div class="sh"><span>01</span><h2>About</h2></div>
+    <p>I design and build websites for clients: Figma and UX Pilot for design, WordPress and Elementor for builds, and more and more e-commerce.</p>
+    <p>Claude does most of the heavy lifting in my work now. Along the way I build skills and systems to make it faster and better, and I test them properly before trusting them.</p>
+    <p>This site is my open lab notebook. Skills are free to use. Experiments get a full write-up whether they work or not.</p>
+    <p class="strong">A measured failure teaches more than an unmeasured success.</p>
+  </section>
+
+  <section>
+    <div class="sh"><span>02</span><h2>Currently interested in</h2></div>
+    <div class="tags">
+      <span>Claude Code</span><span>Claude skills</span><span>Token efficiency</span><span>Google Antigravity</span><span>AI agent safety</span><span>WordPress</span><span>E-commerce</span><span>A/B testing</span>
+    </div>
+    <p>Mostly: how to get top-quality work out of AI tools without burning through usage limits, and how to prove it with numbers.</p>
+  </section>
 
   <section id="skills">
-    <div class="sec-head"><h2>Claude skills</h2><span class="num">01</span></div>
-    <p class="intro">Each skill is free to use and comes with a short write-up: what it's for, how it was tested, and what it costs in tokens.</p>
-    <div class="legend">
-      <span class="chip ok">Shipped</span><span class="chip wip">In progress</span><span class="chip soon">Planned</span><span class="chip fail">Failed</span>
-    </div>
-    <div class="grid">
-      <div class="card empty">
-        <div class="row"><span class="meta">skill · 001</span><span class="chip soon">Planned</span></div>
-        <h3>First skill coming soon</h3>
-        <p>It will be built from real client work, tested with blind A/B runs, and published here with its findings.</p>
-      </div>
-      <div class="card empty">
-        <div class="row"><span class="meta">how to use</span><span class="chip soon">Guide</span></div>
-        <h3>Installing a skill</h3>
-        <p>Every skill will be one folder with a SKILL.md you can add to Claude or Claude Code. Each skill's page will have its own install steps.</p>
-      </div>
-    </div>
+    <div class="sh"><span>03</span><h2>Claude skills</h2></div>
+    <ul class="entries">
+      <li class="entry">
+        <div class="when">soon</div>
+        <div>
+          <h3>First open-source skill <span class="status soon">PLANNED</span></h3>
+          <p class="stack">SKILL.md · Claude · Claude Code</p>
+          <p>Built from real client work, tested with a blind A/B run against plain Claude, and published with its token cost and findings.</p>
+        </div>
+      </li>
+    </ul>
   </section>
 
   <section id="experiments">
-    <div class="sec-head"><h2>Experiments &amp; findings</h2><span class="num">02</span></div>
-    <p class="intro">Ideas I built and measured. A failed experiment gets the same full write-up as a successful one, because the "why" is what people can reuse.</p>
-    <div class="grid">
-      <a class="card feature" href="research/tokenwise/">
+    <div class="sh"><span>04</span><h2>Experiments &amp; findings</h2></div>
+    <ul class="entries">
+      <li class="entry">
+        <div class="when">Dec 2026</div>
         <div>
-          <div class="row" style="margin-bottom:12px"><span class="meta">Experiment 001 · Dec 2026</span><span class="chip fail">Failed · shelved</span></div>
-          <h3>TokenWise: can a Claude "brain" that delegates to cheaper models save tokens?</h3>
-          <p style="margin:12px 0 16px">I built a Claude Code manager that handed work to Haiku, Sonnet and Google Antigravity. Measured against plain Claude Code, it cost more at every task size. The report covers why, what was still reusable, and what does save tokens.</p>
-          <div class="row" style="justify-content:flex-start;gap:20px;margin-bottom:14px">
-            <div><div class="verdict">3.2×</div><span class="meta">Claude usage on the big task</span></div>
-            <div><div class="verdict" style="font-size:1.6rem">+38% to +216%</div><span class="meta">across all sizes</span></div>
+          <h3><a href="research/tokenwise/">TokenWise: a Claude "brain" that delegates to save tokens</a> <span class="status fail">FAILED</span></h3>
+          <p class="stack">Claude Code · Haiku · Sonnet · Opus · Antigravity · PowerShell</p>
+          <p>A manager system that sent each part of a task to the cheapest capable model and to Google Antigravity. Measured against plain Claude Code, it used more tokens at every task size, not fewer.</p>
+          <div class="numbers">
+            <div><b>3.2×</b><span>usage on the big task</span></div>
+            <div><b>+38%</b><span>even on small tasks</span></div>
           </div>
-          <span class="more">Read the full report →</span>
+          <div class="figure"><img src="research/tokenwise/results-chart.svg" alt="TokenWise used 38%, 46%, 43% and 216% more Claude usage than plain Claude Code across four tests" loading="lazy"></div>
+          <div class="links">
+            <a href="research/tokenwise/">Read the report →</a>
+            <a href="research/tokenwise/tokenwise-v3.5-archive.zip" download>Download v3.5 (archived) ↓</a>
+          </div>
         </div>
-        <img src="research/tokenwise/results-chart.svg" alt="Bar chart: TokenWise used 38%, 46%, 43% and 216% more Claude usage than plain Claude Code across four tests" loading="lazy">
-      </a>
-    </div>
+      </li>
+    </ul>
+    <a class="more" href="https://github.com/shibanand01?tab=repositories">All repositories on GitHub →</a>
   </section>
 
-  <section id="how">
-    <div class="sec-head"><h2>How I test</h2><span class="num">03</span></div>
-    <p class="intro">I learned this the hard way with TokenWise: estimates aren't evidence. Every skill and experiment now goes through the same four steps.</p>
-    <ol class="how">
-      <li><b>Baseline first</b><span>Run the task with plain Claude before building anything.</span></li>
-      <li><b>Same task, twice</b><span>With and without the skill, in separate folders, same wording.</span></li>
-      <li><b>Measure tokens</b><span>From Claude Code's own session records, not guesses.</span></li>
-      <li><b>Blind judge</b><span>A fresh session grades output A vs B without knowing which is which.</span></li>
+  <section id="method">
+    <div class="sh"><span>05</span><h2>How I test</h2></div>
+    <p>Learned the hard way: estimates aren't evidence. Every skill and experiment goes through these steps.</p>
+    <ol class="steps">
+      <li><b>Baseline first.</b> Run the task with plain Claude before building anything.</li>
+      <li><b>Same task, twice.</b> With and without the skill, separate folders, identical wording.</li>
+      <li><b>Measure tokens.</b> From Claude Code's own session records, not guesses.</li>
+      <li><b>Blind judge.</b> A fresh session grades output A vs B without knowing which is which.</li>
     </ol>
   </section>
 
-  <section id="projects">
-    <div class="sec-head"><h2>Other projects</h2><span class="num">04</span></div>
-    <div class="repos">
-      <a class="repo" href="https://github.com/shibanand01/Cinephile">Cinephile</a>
-      <a class="repo" href="https://github.com/shibanand01/LoginSystem">LoginSystem</a>
-      <a class="repo" href="https://github.com/shibanand01/NetworkDiagnostics">NetworkDiagnostics</a>
-      <a class="repo" href="https://github.com/shibanand01/smart-parking-system">smart-parking-system</a>
-      <a class="repo" href="https://github.com/shibanand01/punch-in-system">punch-in-system</a>
-      <a class="repo" href="https://github.com/shibanand01?tab=repositories">All repositories →</a>
-    </div>
-  </section>
-
   <section id="now">
-    <div class="sec-head"><h2>Now</h2><span class="num">05</span></div>
+    <div class="sh"><span>06</span><h2>Now</h2></div>
     <ul class="now">
       <li>Turning my everyday freelance workflows into Claude skills I can open-source.</li>
       <li>Writing up failed experiments as proper research reports, starting with TokenWise.</li>
-      <li>Using the measured token-saving habits (Sonnet by default, medium effort, short answers) in client work.</li>
+      <li>Using the token habits that held up in testing: Sonnet by default, medium effort, short answers.</li>
     </ul>
     <p class="updated">Updated December 2026</p>
   </section>
 
-  <div class="contact" id="contact">
-    <div>
-      <h2>Tried a skill? Found a flaw in a finding?</h2>
-      <p>Open an issue on GitHub. Corrections are welcome, especially on the failures.</p>
-    </div>
-    <a class="btn" href="https://github.com/shibanand01">github.com/shibanand01</a>
-  </div>
+  <section id="contact" class="contact">
+    <div class="sh"><span>07</span><h2>Contact</h2></div>
+    <p>Tried a skill, or spotted a flaw in a finding? Open an issue on GitHub. Corrections are welcome, especially on the failures.</p>
+    <div class="links"><a href="https://github.com/shibanand01">github.com/shibanand01 →</a></div>
+  </section>
 
   <footer>
     <span>© 2026 Shiba Nanda Sahoo</span>
-    <span>Skills are free to use. Findings include their limitations.</span>
+    <div class="icons">
+      <a href="https://github.com/shibanand01" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+    </div>
   </footer>
 </main>
 </body>

@@ -1,34 +1,33 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TokenWise — Research Report · shibanand01/lab</title>
+<title>TokenWise — Research Report · Shiba Nanda Sahoo</title>
 <meta name="description" content="A failed experiment, measured: a Claude Code brain that delegates to cheaper models and Antigravity used 1.4–3.2x more Claude usage than plain Claude Code.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f6f3ec;--card:#fffdf8;--ink:#1d1b18;--quiet:#6b655c;--line:#e3ddd1;--accent:#b4532a;--soft:#efe9de}
-@media (prefers-color-scheme: dark){:root{--paper:#16140f;--card:#1e1b15;--ink:#ede7da;--quiet:#a39c8f;--line:#332e25;--accent:#e08a5f;--soft:#26221b}}
-*{box-sizing:border-box}body{margin:0;font:17px/1.7 "Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+:root{--paper:#0c0c0d;--card:#141416;--ink:#ecebe7;--quiet:#8d8b86;--line:#232325;--accent:#f0a35e;--soft:#1b1b1e}
+*{box-sizing:border-box}body{margin:0;font:17px/1.7 "Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#d6d4ce;background:var(--paper)}h1,h2,h3,strong{color:var(--ink)}
 .top{position:sticky;top:0;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
 .top div{max-width:840px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;font:14px "JetBrains Mono",monospace}
 .top a{text-decoration:none;color:var(--ink)}.top span{color:var(--accent)}
 .wrap{max-width:840px;margin:0 auto;padding:48px 24px 80px}
-h1{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:2.4rem;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
-h2{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.55rem;margin:56px 0 12px;padding-top:16px;border-top:1px solid var(--line)}h3{font-size:1.08rem;margin:32px 0 8px}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:2.8rem;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.9rem;margin:56px 0 12px;padding-top:16px;border-top:1px solid var(--line)}h3{font-size:1.08rem;margin:32px 0 8px}
 p,li{max-width:72ch}a{color:var(--accent)}
-blockquote{margin:24px 0;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-left:4px solid #b3362c;border-radius:10px}blockquote p{margin:0}
+blockquote{margin:24px 0;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-left:4px solid #ef7b6f;border-radius:10px}blockquote p{margin:0}
 img{max-width:100%;height:auto;display:block;margin:24px 0;border:1px solid var(--line);border-radius:10px;background:#fff}
 table{border-collapse:collapse;width:100%;margin:16px 0;font-size:.9rem;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--soft)}td{background:var(--card)}
 code{background:var(--soft);padding:1px 5px;border-radius:4px;font:.85em "JetBrains Mono",monospace}pre{background:var(--soft);padding:14px;border-radius:10px;overflow-x:auto}pre code{padding:0}
 .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:28px 0}.toc ol{margin:6px 0;padding-left:20px;columns:2;font-size:.92rem}
 hr{border:0;border-top:1px solid var(--line);margin:48px 0 16px}
 @media (max-width:640px){.toc ol{columns:1}h1{font-size:1.9rem}}
-</style></head><body>
-<div class="top"><div><a href="../../">← shibanand01<span>/</span>lab</a><span>Experiment 001 · Failed</span></div></div>
+.dl{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:.92rem}.dl a{font-weight:600;text-decoration:none}.dl span{display:block;color:var(--quiet);margin-top:4px}</style></head><body>
+<div class="top"><div><a href="../../">← Shiba Nanda Sahoo<span>.</span></a><span>Experiment 001 · Failed</span></div></div>
 <div class="wrap"><h1>TokenWise — Research Report</h1>
 <p><strong>Can a Claude Code "brain" that delegates to cheaper models and Google Antigravity save tokens?</strong></p>
 <p><em>Shiba Nanda Sahoo · December 2026 · Status: hypothesis rejected, project shelved</em></p>
 <blockquote>
 <p><strong>Short answer: no.</strong> On every task size tested, the delegating system used <strong>more</strong> Claude usage than plain Claude Code: <strong>+38% (small), +43% (medium), +216% (big)</strong>.</p>
-</blockquote>
+</blockquote><p class="dl"><a href="tokenwise-v3.5-archive.zip" download>Download TokenWise v3.5 (archived, 64 KB) ↓</a> <span>The system as tested. It does not save tokens; the Antigravity lock and measurement scripts inside are the reusable parts.</span></p>
 <p><img alt="TokenWise vs plain Claude Code" src="results-chart.svg" /></p>
 <nav class="toc"><strong>Contents</strong><ol><li><a href="#abstract">Abstract</a></li><li><a href="#background-goals-and-hypothesis">Background, goals and hypothesis</a></li><li><a href="#system-design">System design</a></li><li><a href="#antigravity-integration-and-security-research">Antigravity integration and security research</a></li><li><a href="#method">Method</a></li><li><a href="#results">Results</a></li><li><a href="#analysis-why-delegation-cost-more">Analysis: why delegation cost more</a></li><li><a href="#what-worked-and-can-be-reused">What worked and can be reused</a></li><li><a href="#limitations-of-this-study">Limitations of this study</a></li><li><a href="#conclusions-and-recommendations">Conclusions and recommendations</a></li><li><a href="#lessons-learned">Lessons learned</a></li><li><a href="#appendix">Appendix</a></li></ol></nav><h2 id="abstract">Abstract</h2>
 <p>The hypothesis failed: a Claude Code "brain" that hands work to cheaper models and to Google Antigravity used <strong>more</strong> Claude tokens than plain Claude Code at every task size tested — <strong>+38% (small), +43% (medium) and +216% (big)</strong>.</p>
